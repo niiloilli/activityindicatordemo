@@ -1,10 +1,29 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 export default function App() {
+  const [loading, setLoading] = useState<boolean>(true)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false)
+    },3000)
+  
+    return () => clearTimeout(timer)
+  }, [])
+  
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+      {loading ? (
+      <ActivityIndicator
+        size='large'
+        color='#54e41f'
+      />
+      ) : (
+        <Text>Loaded</Text>
+      )}
       <StatusBar style="auto" />
     </View>
   );
